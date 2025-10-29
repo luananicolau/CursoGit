@@ -1,0 +1,115 @@
+📌 Inicialização e Configuração
+
+git init
+Cria um novo repositório na pasta atual
+
+git config user.name "luananicolau"
+git config user.email "luananicolauln@gmail.com"
+→ Configura o nome e o e-mail do usuário para registrar quem fez os commits
+✅ Pode ser local ou global (git config --global ...)
+
+📝 Controle de Arquivos e Commits
+
+git status
+Mostra o que foi modificado, o que está staged e arquivos não rastreados
+
+git add nome.txt
+Coloca um arquivo no staged
+
+git add .
+Coloca todos os arquivos modificados no staged
+
+git commit -m "mensagem"
+Salva as alterações no repositório interno (local)
+
+🔁 Repositório Remoto
+
+git clone URL
+Baixa um repositório existente
+
+git push
+Envia commits para o repositório remoto
+
+git pull - fetch + merge 
+Baixa alterações do remoto e já mescla com sua branch
+
+git fetch
+Baixa atualizações do remoto sem mesclar — apenas atualiza referência
+
+🛠 Restaurar e Desfazer
+
+git restore --staged nomedoarquivo.html
+→ Desfaz o git add
+⚠️ Mantém a alteração, só tira do staged
+
+git checkout nomedoarquivo.html
+→ Volta o arquivo ao último commit (descarta alterações locais)
+⚠️ Perde mudanças não commitadas
+
+git reset HEAD --hard
+→ Desfaz todas as alterações não commitadas
+⚠️ Irreversível
+
+git reset HEAD^ --hard
+→ Apaga o último commit e volta ao anterior
+✅ HEAD^ = commit pai
+
+📜 Histórico
+
+git log -2
+→ Mostra os 2 últimos commits (hash, autor, data, mensagem)
+
+🌿 Branches
+
+git branch
+→ Lista todas as branches e indica a atual com *
+
+git branch funcionalidadeA
+→ Cria uma nova branch (não muda para ela)
+
+git checkout funcionalidadeA
+→ Troca para a branch
+⚠️ Está sendo substituído por:
+
+git switch (mudar de branch)
+
+git restore (restaurar arquivos)
+
+git checkout -b funcionalidadeC
+→ Cria e já troca para a nova branch
+✅ Atalho prático
+
+git merge funcionalidadeB
+→ Junta o conteúdo de funcionalidadeB na branch ativa
+❓Ex.: Estando na main → mescla nela
+
+git branch -d funcionalidadeA
+→ Deleta branch se já foi mesclada
+⚠️ Para forçar:
+ git branch -D funcionalidadeA
+
+
+
+merge → mantém ramificações no histórico
+
+rebase → deixa tudo em linha reta (histórico organizado)
+
+⚠️ Cuidado:
+
+Não usar rebase em commits que já foram enviados para o repositório remoto — isso pode causar conflitos com o trabalho de outras pessoas.
+
+
+git init --bare: 
+Um bare repository é um repositório Git sem diretório de trabalho, ou seja, ele não contém os arquivos do projeto, apenas os dados internos do Git. Ele é utilizado geralmente como repositório central para colaboração.
+
+git tag : Muito usada para: versões de software, entregas, milestones, releases.
+git tag v1.0.0 → cria uma tag leve no commit atual.
+
+git tag -a v1.0.0 -m "First release" → cria uma tag anotada.
+
+git tag → lista todas as tags existentes.
+
+git show v1.0.0 → mostra detalhes da tag. 
+W3Schools
+
+git touch: Serve para criar um arquivo vazio ou atualizar o timestamp de um arquivo já existente.
